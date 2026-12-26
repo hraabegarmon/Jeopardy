@@ -1,0 +1,26 @@
+function [PauseTime]=PlayAudio(Row,Round,Code)
+if ~ischar(Row)
+    [y,Fs] = audioread('Baillie.mp3');
+    if Round == 1
+        if contains(Code,'A1'), FileName='R1C1A1.m4a';
+        elseif contains(Code,'A3'), FileName='R1C1A3.m4a';
+        elseif contains(Code,'A5'),Filename='R1C1A5.m4a';
+        else, FileName='NA';
+        end
+            
+    elseif Round == 2
+        
+    end
+
+    StartTime=FinalCuts(Row,1);
+    EndTime=FinalCuts(Row,2);
+    a=Fs*StartTime;
+    b=Fs*EndTime;
+    sound(y(a:b), Fs, 16);
+    PauseTime=EndTime-StartTime;
+else
+    [y,Fs] = audioread(Row);
+    sound(y(1:Fs*30), Fs, 16);
+    pause(12)
+end
+end
